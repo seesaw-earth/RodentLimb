@@ -9,8 +9,8 @@ build/
 *.xcscmblueprint
 *.xccheckout
 
-# Core ML model weights are installed locally with Tools/install_model.py (iPhone) and
-# Mac/tools/install_model.py (Mac); they are not published here (see MODEL_PROVENANCE.md).
+# Core ML model weights are installed locally with iOS/tools/install_model.py (iPhone) and
+# macOS/tools/install_model.py (Mac); they are not published here (see MODEL_PROVENANCE.md).
 *.mlpackage
 *.mlpackage.zip
 *.mlmodelc

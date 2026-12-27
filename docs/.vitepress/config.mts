@@ -40,7 +40,8 @@ function sidebarEn(): DefaultTheme.Sidebar {
         { text: 'Itch (scratching)', link: '/assays/itch' },
         { text: 'Spontaneous pain', link: '/assays/pain' },
         { text: 'Self-grooming', link: '/assays/grooming' },
-        { text: 'Seizure scoring', link: '/assays/seizure' }
+        { text: 'Seizure scoring', link: '/assays/seizure' },
+        { text: 'Open field (side view)', link: '/assays/open-field-side' }
       ]
     },
     {
@@ -116,7 +117,8 @@ function sidebarZh(): DefaultTheme.Sidebar {
         { text: '瘙痒（抓挠）', link: '/zh/assays/itch' },
         { text: '自发痛行为', link: '/zh/assays/pain' },
         { text: '自我理毛', link: '/zh/assays/grooming' },
-        { text: '癫痫发作评分', link: '/zh/assays/seizure' }
+        { text: '癫痫发作评分', link: '/zh/assays/seizure' },
+        { text: '旷场（侧视）', link: '/zh/assays/open-field-side' }
       ]
     },
     {

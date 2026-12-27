@@ -1,6 +1,6 @@
 # 姿态模型与来源
 
-RodentLimb 用一个通过 Core ML 在 Mac 上运行的姿态模型找出身体关键点，每段视频只运行一次。RodentLimb for Mac 自带两个模型；导入时按录像的光照条件为每段视频选择一个。
+RodentLimb 用一个通过 Core ML 在 Mac 上运行的姿态模型找出身体关键点，每段视频只运行一次。RodentLimb for Mac 为从下方或正面拍摄的实验自带两个模型；导入时按录像的光照条件为每段视频选择一个。第三个模型 SideViewPose8 只用于从侧面拍摄的旷场（见下文）。
 
 | | [CylinderPose7](./cylinderpose7.md) | [PalmReaderPose8](./palmreader8.md) |
 |---|---|---|
@@ -21,6 +21,7 @@ RodentLimb 用一个通过 Core ML 在 Mac 上运行的姿态模型找出身体�
 无论用哪个模型，RodentLimb 为每段视频保存同样的七个关键点（`pose.bin`）：四只爪、尾根、鼻尖和嘴。因此所有任务、质控、复核和导出的工作方式都一样。
 
 - **CylinderPose7** 正好输出这七个点。
+- **SideViewPose8**（1.5；`SideViewPose8_960.mlpackage`，20 MB，Ultralytics YOLO26s-pose，960 × 960）是第三个模型，只用于[旷场（侧视）](../assays/open-field-side.md)，其他任务不提供。它识别侧面拍摄的小鼠的鼻尖、双耳、四爪和尾根；双耳作为附加关键点保存。
 - **PalmReaderPose8** 输出八个点。吻端存为鼻尖，四只爪和尾根保持原名，身体中心和颈部不保存。它**没有嘴的关键点**，所以嘴保持缺失；任务需要嘴时（舔爪、面部理毛）改用鼻尖，与嘴没有被识别时的处理相同。
 
 每段视频用哪个模型识别会随视频保存，并写入每次导出：`qc_videos.csv` 的 `pose_model` 列、导出清单（manifest）和方法学段落的第一句。同一研究的所有视频请用同一个模型识别。

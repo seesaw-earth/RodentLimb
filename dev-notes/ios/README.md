@@ -12,12 +12,12 @@ RodentLimb for Mac, so a library can be copied between the two.
 
 ```bash
 cd ~/Downloads/RodentLimb-iOS
-python3 Tools/install_model.py --fp16 ~/Downloads/CylinderPose7_FP16_640.mlpackage.zip
-python3 Tools/install_model.py --nir  ~/Downloads/PalmReaderPose8_640_W8A16.mlpackage.zip
+python3 iOS/tools/install_model.py --fp16 ~/Downloads/CylinderPose7_FP16_640.mlpackage.zip
+python3 iOS/tools/install_model.py --nir  ~/Downloads/PalmReaderPose8_640_W8A16.mlpackage.zip
 open RodentLimb.xcodeproj
 ```
 
-Both models are already in `RodentLimb/Models/`; the script is only needed to update them. The
+The models are installed into `iOS/RodentLimb/Models/`; the script is only needed to update them. The
 project uses a synchronized folder (Xcode 16+), so models and source files are picked up
 automatically. Choose your Signing Team, then run on an iPhone or iPad with iOS 17 or later.
 
@@ -27,11 +27,11 @@ The Itch assay works out of the box with keypoint rules. To use the scratch mode
 the Colab notebook (`RodentLimb_PublicDatasets_Behavior`, section 9, on Scratch-AID):
 
 ```bash
-python3 Tools/install_scratch_model.py ~/Downloads/compact_scratch_model.json
+python3 iOS/tools/install_scratch_model.py ~/Downloads/compact_scratch_model.json
 ```
 
 The script re-scores the file's test vectors (as the app does on load) and copies it to
-`RodentLimb/Models/ScratchModel.json`. Rebuild. `--remove` goes back to the rules.
+`iOS/RodentLimb/Models/ScratchModel.json`. Rebuild. `--remove` goes back to the rules.
 
 ## What's new in 1.4 — task first, then videos
 
@@ -59,7 +59,7 @@ The script re-scores the file's test vectors (as the app does on load) and copie
   task.
 - **No decorative icons**: status is short coloured text or a dot, a paradigm is a text chip.
 - Legacy data opens unchanged: a 1.3 study with several paradigms shows as one task per paradigm.
-- Verification: `sh Tools/core_tests/run_core_tests.sh` compiles the data layer (the real iOS
+- Verification: `sh iOS/tools/core_tests/run_core_tests.sh` compiles the data layer (the real iOS
   store) on macOS or Linux and runs end-to-end tests. The SwiftUI layer was not compiled here.
 
 ## What's new in 1.3 — one pipeline: track once → QC → tasks, and study design
@@ -239,7 +239,7 @@ verified or not) is in `Docs/behavior_scoring_conventions.md`.
   - Stride variability (CV), step length, and stride length in body lengths.
   - Gait pattern per stride (walk / trot / gallop / bound).
   - Nose and tail-base lateral sway (amplitude and phase) as a whole-body coordination measure.
-  - Validated against simulated mice (`Tools/validation/test3.py`):
+  - Validated against simulated mice (`iOS/tools/validation/test3.py`):
     - step length 25.6 px (true 25)
     - nose sway 0.129 BL (true 0.133)
     - speed-matched stride length 50.2 px (true 50.0)
@@ -294,7 +294,7 @@ cameras. The Settings › Methods pages give each definition and its reference.
 
 - **1.2 (behavior assays)**: the whole analysis layer (Foundation only) compiles with Swift
   5.10 and was run on simulated bottom-view keypoint tracks with known ground truth
-  (`Tools/validation/behavior/run.sh`; add `--sweep` for 20 runs: 5 seeds × keypoint noise
+  (`iOS/tools/validation/behavior/run.sh`; add `--sweep` for 20 runs: 5 seeds × keypoint noise
   0.8 % / 1.5 % BL × 30 / 60 fps). Over the 20 runs:
   - scratching bouts 240/240 found, 0 false; cheek-model scratches 160/160 and wipes 160/160
   - licking of the injected paw 320/320; flinches 440/440, 0 false

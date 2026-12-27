@@ -13,7 +13,7 @@ Test frames come from the same setups the models were trained on. Accuracy on yo
 
 ## Analysis: simulated mice
 
-The analyzers of the first three tasks were ported line-for-line to Python and run on **simulated mice with known ground truth** (the scripts are in `Tools/validation/` in the repository).
+The analyzers of the first three tasks were ported line-for-line to Python and run on **simulated mice with known ground truth** (the scripts are in `iOS/tools/validation/` in the repository).
 
 ### Gait
 

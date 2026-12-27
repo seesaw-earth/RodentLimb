@@ -62,10 +62,14 @@ Research use: automated scores support, but do not replace, blinded review of th
 
 ## What's New in This Version (≤ 4000)
 
-First release.
-• Tail suspension, cylinder and gait analysis from on-device limb pose
-• Review player with live keypoints and contact relabeling
-• CSV and methods export; English and Chinese interface
+1.5
+• New task: open field filmed from the side. A new side-view pose model tracks the nose, both ears, four paws and tail base, reconstructs a 3D skeleton and labels rearing, face and body grooming, walking and turning frame by frame
+• 3D & Space: the 3D skeleton, path / dwell / speed maps and frame signals, in step with the video
+• Heatmaps with a choice of palette, smoothing, colour scale and colour range (automatic, percentile or fixed), so maps can be compared across videos
+• Import human scoring (including BORIS) and see its agreement with the automatic labels (accuracy, Cohen's κ, F1 per behavior)
+• Videos with uneven frame timing: every frame keeps its own timestamp, and durations, time bins and speeds use the real frame lengths
+• Mac: side-view results by experimental group — Welch or rank-based tests against a reference group or between all pairs (Holm-adjusted), ANOVA / Kruskal–Wallis, change between two timepoints in the same animals, two-factor ANOVA, effect sizes, results written out to copy, time course, composition, transitions, group and difference maps, and per-animal export tables
+• Offline interactive report (HTML) and 3D coordinates in the export
 
 ## App Privacy (App Store Connect › App Privacy)
 

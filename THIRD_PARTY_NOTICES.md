@@ -6,7 +6,7 @@ RodentLimb's source code is distributed under the GNU AGPL-3.0 (see `LICENSE`), 
 
 ## Pose model
 
-`CylinderMousePoseV2` was trained and exported with Ultralytics YOLO, distilled from a DeepLabCut model. Ultralytics offers AGPL-3.0 and enterprise licensing (https://www.ultralytics.com/license). Distributing the app binary with the model therefore needs to satisfy those terms; the AGPL-3.0 license of this repository and the public source code are intended to do that. The weights are not committed here; see `MODEL_PROVENANCE.md`.
+`CylinderMousePoseV2` was trained and exported with Ultralytics YOLO, distilled from a DeepLabCut model. Ultralytics offers AGPL-3.0 and enterprise licensing (https://www.ultralytics.com/license). Distributing the app binary with the model therefore needs to satisfy those terms; the AGPL-3.0 license of this repository and the public source code are intended to do that. The same holds for the side-view model SideViewPose8 (Ultralytics YOLO26s-pose; AGPL-3.0 in its metadata, author and licence fields kept unchanged). The weights are not committed here; see `MODEL_PROVENANCE.md`.
 
 ## Manual website
 
