@@ -38,6 +38,14 @@ EN = {
     'watch_h': 'Watch it work',
     'watch_lede': 'Screen recordings of the app, in room light and in a near-infrared dark box. Keypoints are drawn in the colours the app uses for each paw.',
     'watch_larger': 'Watch this recording larger', 'watch_pause': 'Pause', 'watch_auto': 'Play all',
+    'films_h': 'Two short films',
+    'films_lede': 'New in 1.5: the open field filmed from the side, with a 3D skeleton, and RodentLimb on the Mac. With sound; on-screen text in English.',
+    'films': [
+        {'file': 'rodentlimb-side-view-3d', 'title': 'Open field, side view', 'len': '0:50',
+         'text': 'One side-view camera: a 3D skeleton, a behavior for every second, the timeline, the floor path and a plain CSV file.'},
+        {'file': 'rodentlimb-mac-launch', 'title': 'Now on Mac', 'len': '1:11',
+         'text': 'The side view on a big screen: video and 3D skeleton side by side, the frame signals and the behavior timeline, in more than one setup.'},
+    ],
     'glance_h': 'At a glance',
     'glance_tldr': 'RodentLimb finds seven keypoints in every frame of a mouse video (eight from the side, lifted to a 3D skeleton), keeps them, and scores the test you chose from them. Change a parameter and the result updates at once: the model never runs twice.',
     'spec': [
@@ -149,6 +157,14 @@ ZH = {
     'watch_h': '看它如何工作',
     'watch_lede': 'App 的录屏，分别在室内光和近红外暗箱中。关键点按 App 中每只爪的颜色绘制。',
     'watch_larger': '放大观看', 'watch_pause': '暂停', 'watch_auto': '连续播放',
+    'films_h': '两段短片',
+    'films_lede': '1.5 新增：从侧面拍摄的旷场与三维骨架，以及 Mac 版。有声音，画面文字为英文。',
+    'films': [
+        {'file': 'rodentlimb-side-view-3d', 'title': '旷场（侧视）', 'len': '0:50',
+         'text': '一台侧面相机：三维骨架、每一秒的行为、时间轴、地面轨迹，以及普通的 CSV 文件。'},
+        {'file': 'rodentlimb-mac-launch', 'title': 'Mac 版', 'len': '1:11',
+         'text': '大屏幕上的侧视分析：视频与三维骨架并排，逐帧信号和行为时间轴，以及不同的拍摄装置。'},
+    ],
     'glance_h': '一览',
     'glance_tldr': 'RodentLimb 在小鼠视频的每一帧中找出七个关键点（侧面拍摄时为八个，并重建为三维骨架）并保存下来，再据此为你选择的实验评分。修改参数时结果立即更新：模型不需要再运行一次。',
     'spec': [
@@ -259,6 +275,13 @@ def render(L):
                       f'<h3>{esc(m["name"])}</h3><p>{esc(m["text"])}</p><ul class="kps">{kps}</ul>'
                       f'<dl class="facts">{facts}</dl><a class="more" href="{m["link"]}">{esc(m.get("more", L["models_more"]))}</a></article>')
     v['models'] = '\n      '.join(models)
+    films = []
+    for f in L['films']:
+        src = f'{L["root"]}films/{f["file"]}'
+        films.append(f'<figure class="film"><video controls playsinline preload="none" width="1920" height="1080" '
+                     f'poster="{src}.jpg" aria-label="{esc(f["title"], quote=True)}"><source src="{src}.mp4" type="video/mp4"></video>'
+                     f'<figcaption><strong>{esc(f["title"])}</strong> · <span class="len">{esc(f["len"])}</span><br>{esc(f["text"])}</figcaption></figure>')
+    v['films'] = '\n      '.join(films)
     rows = []
     for slug, name, kind, measures in L['tests']:
         tag = f'<span class="tag{" b" if kind == "behavior" else ""}">{esc(L["kind_" + kind])}</span>'
@@ -275,7 +298,7 @@ def render(L):
     v['js_strings'] = json.dumps({'play': L['play'], 'pause': L['pause'], 'copy': L['cite_copy'], 'copied': L['copied'],
                                   'copyFailed': L['copy_failed'], 'missing': L['missing']}, ensure_ascii=False)
     # cite_lede holds a link: inserted as written (trusted text in this file)
-    out = re.sub(r'\{\{(\w+)\}\}', lambda m: v[m.group(1)] if m.group(1) in ('spec_rows', 'steps', 'models', 'test_rows', 'trio',
+    out = re.sub(r'\{\{(\w+)\}\}', lambda m: v[m.group(1)] if m.group(1) in ('spec_rows', 'steps', 'models', 'films', 'test_rows', 'trio',
                  'clips_json', 'root_json', 'js_strings', 'cite_lede') else esc(v[m.group(1)], quote=True), t)
     return out
 

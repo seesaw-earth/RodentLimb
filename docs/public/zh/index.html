@@ -208,6 +208,12 @@ p{margin:0}
 /* ---------- Light sections ---------- */
 .sec{padding-block:var(--section)}
 .sec + .sec{padding-top:0}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(2rem,4vw,3rem)}
+@media (max-width:860px){.film-grid{grid-template-columns:1fr}}
+.film{margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#0B1B2B;border:1px solid var(--line)}
+.film figcaption{margin-top:.85rem;color:var(--ink-2);font-size:.98rem;line-height:1.55}
+.film figcaption strong{color:var(--ink);font-weight:680}
 .sec h2{font-weight:780;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.03em}
 .sec .lede{margin-top:1rem;color:var(--ink-2);font-size:1.1rem;max-width:58ch}
 
@@ -393,6 +399,18 @@ dialog.lb::backdrop{background:rgba(8,16,28,.86);-webkit-backdrop-filter:blur(6p
       </div>
     </div>
     <ul class="picks" id="picks" role="tablist" aria-label="看它如何工作"></ul>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section class="sec films" id="films" aria-labelledby="films-h" style="padding-top:var(--section)">
+  <div class="wrap">
+    <h2 id="films-h">两段短片</h2>
+    <p class="lede">1.5 新增：从侧面拍摄的旷场与三维骨架，以及 Mac 版。有声音，画面文字为英文。</p>
+    <div class="film-grid">
+      <figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../films/rodentlimb-side-view-3d.jpg" aria-label="旷场（侧视）"><source src="../films/rodentlimb-side-view-3d.mp4" type="video/mp4"></video><figcaption><strong>旷场（侧视）</strong> · <span class="len">0:50</span><br>一台侧面相机：三维骨架、每一秒的行为、时间轴、地面轨迹，以及普通的 CSV 文件。</figcaption></figure>
+      <figure class="film"><video controls playsinline preload="none" width="1920" height="1080" poster="../films/rodentlimb-mac-launch.jpg" aria-label="Mac 版"><source src="../films/rodentlimb-mac-launch.mp4" type="video/mp4"></video><figcaption><strong>Mac 版</strong> · <span class="len">1:11</span><br>大屏幕上的侧视分析：视频与三维骨架并排，逐帧信号和行为时间轴，以及不同的拍摄装置。</figcaption></figure>
+    </div>
   </div>
 </section>
 

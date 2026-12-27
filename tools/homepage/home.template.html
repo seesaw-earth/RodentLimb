@@ -208,6 +208,12 @@ p{margin:0}
 /* ---------- Light sections ---------- */
 .sec{padding-block:var(--section)}
 .sec + .sec{padding-top:0}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,1.5rem);margin-top:clamp(2rem,4vw,3rem)}
+@media (max-width:860px){.film-grid{grid-template-columns:1fr}}
+.film{margin:0}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:18px;background:#0B1B2B;border:1px solid var(--line)}
+.film figcaption{margin-top:.85rem;color:var(--ink-2);font-size:.98rem;line-height:1.55}
+.film figcaption strong{color:var(--ink);font-weight:680}
 .sec h2{font-weight:780;font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1;letter-spacing:-.03em}
 .sec .lede{margin-top:1rem;color:var(--ink-2);font-size:1.1rem;max-width:58ch}
 
@@ -393,6 +399,17 @@ dialog.lb::backdrop{background:rgba(8,16,28,.86);-webkit-backdrop-filter:blur(6p
       </div>
     </div>
     <ul class="picks" id="picks" role="tablist" aria-label="{{watch_h}}"></ul>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section class="sec films" id="films" aria-labelledby="films-h" style="padding-top:var(--section)">
+  <div class="wrap">
+    <h2 id="films-h">{{films_h}}</h2>
+    <p class="lede">{{films_lede}}</p>
+    <div class="film-grid">
+      {{films}}
+    </div>
   </div>
 </section>
 
