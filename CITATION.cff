@@ -6,8 +6,8 @@ authors:
   - family-names: Shi
     given-names: Ziqing
     affiliation: Yale School of Medicine
-version: 1.4.2
-date-released: 2026-11-03
+version: 1.5.0
+date-released: 2026-12-16
 license: AGPL-3.0-only
 repository-code: "https://github.com/seesaw-earth/RodentLimb"
 url: "https://seesaw-earth.github.io/RodentLimb/"

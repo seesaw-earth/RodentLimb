@@ -28,6 +28,7 @@ Legacy data (iPhone 1.0–1.3, Mac ≤ 1.3.5) must open unchanged:
 
 1. **New Task** (primary action when there is no task; always in the toolbar / top bar).
    Step 1 — choose the paradigm (list grouped by purpose; one line of explanation each, no icons):
+   - New in 1.5 (listed first, with an animated NEW badge): Open field (side view)
    - Motor: Gait analysis · Cylinder test
    - Pain and itch: Itch (scratching) · Spontaneous pain
    - Affective and repetitive: Tail suspension · Self-grooming
@@ -112,6 +113,6 @@ Add Videos. Session screen: existing detail (Summary / Review / Measures).
 
 ## 7. Shared files
 
-These files are byte-identical in both apps (`tools/verify_shared.sh`): `Analysis/*`, `App/L10n.swift`,
+These files are shared by both apps (since 1.5.0 a single copy in `Shared/`; before, byte-identical copies checked by `tools/verify_shared.sh`): `Analysis/*`, `App/L10n.swift`,
 `Pose/PoseTypes.swift`, `Pose/PoseModels.swift`, `Data/{Session,Recording,Experiment,PoseStorage,
 Exporter,StudyExport}.swift`. Change them only together, in both copies.

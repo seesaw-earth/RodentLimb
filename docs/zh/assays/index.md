@@ -1,6 +1,6 @@
 # 实验任务
 
-RodentLimb 用同一组关键点完成七项任务的评分。一段视频只识别一次；之后可以对它运行多个任务，并随时修改任何参数。
+RodentLimb 用同一组关键点完成八项任务的评分（侧视任务使用自己的侧视模型）。一段视频只识别一次；之后可以对它运行多个任务，并随时修改任何参数。
 
 <div class="rf-cards">
   <a class="tst" href="./tail-suspension.html"><strong>悬尾实验</strong><span>不动时间、潜伏期、不动回合、逐分钟曲线、爬尾和估计的抱握评分。</span></a>
@@ -10,6 +10,7 @@ RodentLimb 用同一组关键点完成七项任务的评分。一段视频只识
   <a class="pain" href="./pain.html"><strong>自发痛行为</strong><span>注射爪的舔咬和甩爪，按福尔马林分相统计。</span></a>
   <a class="groom" href="./grooming.html"><strong>自我理毛</strong><span>按身体部位的理毛时间和回合、被中断的回合以及从头到尾的转换。</span></a>
   <a class="sz" href="./seizure.html"><strong>癫痫发作评分</strong><span>按 Racine 类量表找出候选发作事件，估计分级和潜伏期，供复核。</span></a>
+  <a class="groom" href="./open-field-side.html"><strong>旷场（侧视）</strong><span>基于三维骨架的站立、理毛、行走和转向；空间分布图、运动曲线、人工标签一致性与分组分析。</span></a>
 </div>
 
 ## 所有任务通用

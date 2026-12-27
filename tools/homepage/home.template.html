@@ -47,7 +47,7 @@
   --on-dusk-2:#ADABDA;
 
   /* keypoints, as the app draws them */
-  --lf:#1E7FD8; --rf:#E5404F; --lh:#12A05A; --rh:#8A4FE0; --tail:#E58FA6; --nose:#F2A500; --mouth:#5FC3E8;
+  --lf:#1E7FD8; --rf:#E5404F; --lh:#12A05A; --rh:#8A4FE0; --tail:#E58FA6; --nose:#F2A500; --mouth:#5FC3E8; --ear:#7C8A99;
   --focus:#1F7FE0;
 
   --font:"Schibsted Grotesk", ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
@@ -242,6 +242,8 @@ p{margin:0}
 @media (max-width:860px){.models{grid-template-columns:1fr}}
 .model{border-radius:24px;padding:clamp(1.4rem,3vw,2.2rem);background:var(--paper);border:1px solid var(--line)}
 .model.nir{background:var(--dusk);border-color:var(--dusk);color:var(--on-dusk)}
+.model.side{grid-column:1/-1}
+.model.side .use{background:#E7EEF8;color:#1F4E8C}
 .model .use{display:inline-flex;align-items:center;gap:.45rem;font-weight:600;font-size:.86rem;padding:.45rem .7rem;border-radius:999px;background:var(--room-bg);color:#0E6E52}
 .model.nir .use{background:rgba(140,123,244,.18);color:#D4CCFF}
 .model .use i{width:9px;height:9px;border-radius:50%;background:currentColor}
@@ -460,7 +462,7 @@ dialog.lb::backdrop{background:rgba(8,16,28,.86);-webkit-backdrop-filter:blur(6p
       <pre id="bibtex">@software{shi2026rodentlimb,
   author  = {Shi, Ziqing},
   title   = {RodentLimb: limb pose and behavior scoring for mouse videos},
-  version = {1.4.2},
+  version = {1.5.0},
   year    = {2026},
   url     = {https://seesaw-earth.github.io/RodentLimb/}
 }</pre>

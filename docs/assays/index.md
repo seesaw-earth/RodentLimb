@@ -1,6 +1,6 @@
 # Tasks
 
-RodentLimb scores seven tasks from the same keypoints. A video is tracked once; you can then run several tasks on it, and change any parameter afterwards.
+RodentLimb scores eight tasks from the same keypoints (the side view uses its own side-view model). A video is tracked once; you can then run several tasks on it, and change any parameter afterwards.
 
 <div class="rf-cards">
   <a class="tst" href="./tail-suspension.html"><strong>Tail suspension</strong><span>Immobility, latency, bouts, per-minute profile, tail climbing and an estimated clasping score.</span></a>
@@ -10,6 +10,7 @@ RodentLimb scores seven tasks from the same keypoints. A video is tracked once; 
   <a class="pain" href="./pain.html"><strong>Spontaneous pain</strong><span>Licking / biting and flinching of the injected paw, by formalin phase.</span></a>
   <a class="groom" href="./grooming.html"><strong>Self-grooming</strong><span>Grooming time and bouts by body region, interrupted bouts and head-to-tail transitions.</span></a>
   <a class="sz" href="./seizure.html"><strong>Seizure scoring</strong><span>Candidate seizure events on a Racine-type scale, estimated stage and latencies, for review.</span></a>
+  <a class="groom" href="./open-field-side.html"><strong>Open field (side view)</strong><span>Rearing, grooming, walking and turning from a 3D skeleton; floor maps, frame signals, human-label agreement and group analysis.</span></a>
 </div>
 
 ## Common to all tasks

@@ -1,8 +1,14 @@
-# RodentLimb（iPhone / iPad）1.4.2
+# RodentLimb（iPhone / iPad）1.5.0
 
 端侧小鼠肢体姿态分析：**步态**、**圆筒**、**悬尾**，以及**瘙痒（抓挠）**、**自发痛（福尔马林/辣椒素）**、**自我理毛**、**癫痫发作（PTZ/海人酸）**评分。全部在本机运行，数据不离开设备。与 RodentPose、RodentFlow 同系列；Mac 版见 RodentLimb for Mac，资料库格式相同，可互相拷贝。
 
 English: `README.md`.
+
+## 1.5.0 更新：旷场（侧视）
+- 新任务“旷场（侧视）”与侧视姿态模型 SideViewPose8（含双耳），三维重建与 Side8 V1.3.1 规则，与 Mac 和独立侧视版结果一致。
+- 会话 › 回放 › “三维与空间”卡片：三维骨架（拖动旋转、双指缩放、双击重置）、空间分布图（可选配色、平滑、色标与颜色范围）、运动曲线；点按跳转。
+- 参数中可导入人工评分（含 BORIS），在“全部指标”中查看一致性。
+- 单个会话导出含三维坐标、空间格子表和离线交互报告（HTML）。iPhone 只处理单个视频；分组分析在 Mac 上进行。
 
 ## 1.4.2 更新：播放器更稳
 - 离开会话或视频页时立即释放视频（取消未完成的跳转、关闭解码器和文件），快速进出页面不会留下多个半打开的播放器。
@@ -10,9 +16,9 @@ English: `README.md`.
 - 分享导出的骨架视频时可以“存储视频”到照片（新增用途说明；以前缺少说明，选这一项会被系统终止）。
 
 ## 上架前
-1. 解压后先在终端运行 `sh Tools/app_store_preflight.sh`：移除所有文件的 `com.apple.quarantine` 属性（浏览器下载的 zip 解压后都带着）、删除 .DS_Store，并检查版本号、出口合规与隐私清单。
+1. 解压后先在终端运行 `sh iOS/tools/app_store_preflight.sh`：移除所有文件的 `com.apple.quarantine` 属性（浏览器下载的 zip 解压后都带着）、删除 .DS_Store，并检查版本号、出口合规与隐私清单。
 2. 用 Xcode 26 或更高版本 Product › Archive（2026 年 4 月 28 日起上传必须用 Xcode 26）。
-3. 可选：`sh Tools/app_store_preflight.sh <归档>.xcarchive` 检查 App 内容、签名与版本号，然后 Validate → Distribute。
+3. 可选：`sh iOS/tools/app_store_preflight.sh <归档>.xcarchive` 检查 App 内容、签名与版本号，然后 Validate → Distribute。
 4. App Store Connect 的设置、截图、审核附件和审核备注见 Mac 工程的 `RELEASE_CHECKLIST_CN.md` › C（两个平台共用同一条 App 记录）。
 
 ## 1.4.1 更新：布局
@@ -33,6 +39,7 @@ English: `README.md`.
 ## 使用流程
 
 1. **新建任务**（任务 › +）。先选范式（按用途分组，每项一句说明）：
+   - 1.5 新增：旷场（侧视）（带动画 NEW 标记，排在最前）
    - 运动功能：步态分析 · 圆筒实验
    - 疼痛与瘙痒：瘙痒（抓挠）· 自发痛
    - 情绪与刻板行为：悬尾实验 · 自我理毛
@@ -78,12 +85,12 @@ English: `README.md`.
 安装或更新模型（Mac 上，在 RodentLimb-iOS 文件夹中）：
 
 ```bash
-python3 Tools/install_model.py --fp16 ~/Downloads/CylinderPose7_FP16_640.mlpackage.zip
-python3 Tools/install_model.py --nir  ~/Downloads/PalmReaderPose8_640_W8A16.mlpackage.zip
+python3 iOS/tools/install_model.py --fp16 ~/Downloads/CylinderPose7_FP16_640.mlpackage.zip
+python3 iOS/tools/install_model.py --nir  ~/Downloads/PalmReaderPose8_640_W8A16.mlpackage.zip
 open RodentLimb.xcodeproj
 ```
 
-工程使用同步文件夹（Xcode 16+），模型和源文件会自动加入。选择 Signing Team 后，在 iOS 17 以上的 iPhone 或 iPad 上运行。可选的抓挠模型：`python3 Tools/install_scratch_model.py ~/Downloads/compact_scratch_model.json`（`--remove` 恢复为规则检测）。
+工程使用同步文件夹（Xcode 16+），模型和源文件会自动加入。选择 Signing Team 后，在 iOS 17 以上的 iPhone 或 iPad 上运行。可选的抓挠模型：`python3 iOS/tools/install_scratch_model.py ~/Downloads/compact_scratch_model.json`（`--remove` 恢复为规则检测）。
 
 ## 数据安全
 
@@ -109,8 +116,8 @@ open RodentLimb.xcodeproj
 
 ## 验证
 
-- 1.4：所有 Swift 文件通过语法检查；数据层（共享分析代码、iOS 的 SessionStore 及新增的任务、统计、导出、最近删除、备份、模型记录文件）在 Linux 上编译并运行端到端测试（96 项检查，全部通过）：`sh Tools/core_tests/run_core_tests.sh`。界面代码（SwiftUI、Charts、AVFoundation、Core ML）只做了逐行审查，**尚未用 iOS SDK 编译**，请在 Xcode 中编译一次，如有报错请反馈。
-- 1.3 及之前的分析器验证（模拟数据上的步态、悬尾、圆筒和四个行为范式）见 `Tools/validation/`，结论不变。
+- 1.4：所有 Swift 文件通过语法检查；数据层（共享分析代码、iOS 的 SessionStore 及新增的任务、统计、导出、最近删除、备份、模型记录文件）在 Linux 上编译并运行端到端测试（96 项检查，全部通过）：`sh iOS/tools/core_tests/run_core_tests.sh`。界面代码（SwiftUI、Charts、AVFoundation、Core ML）只做了逐行审查，**尚未用 iOS SDK 编译**，请在 Xcode 中编译一次，如有报错请反馈。
+- 1.3 及之前的分析器验证（模拟数据上的步态、悬尾、圆筒和四个行为范式）见 `iOS/tools/validation/`，结论不变。
 
 ## 局限
 

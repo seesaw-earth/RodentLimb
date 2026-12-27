@@ -2,6 +2,17 @@
 
 ## RodentLimb for Mac
 
+### 1.5.0
+
+- **New task: open field, side view.** A side-view pose model (SideViewPose8: nose, ears, four paws, tail base) and a 3D skeleton label rearing, face and body grooming, walking and turning frame by frame; see [Open field (side view)](../assays/open-field-side.md).
+- **3D & Space** tab: the video and the 3D skeleton side by side at the same size, one timeline under both (behaviors, analysis window, centred buttons), then the frame signals on the same time axis and the path / dwell / speed maps — all in step with the video. Heatmaps with a choice of palette, smoothing, scale and colour range (automatic, percentile or fixed).
+- **Previous / next video** of the task from any analysis page (⌥⌘↑ / ⌥⌘↓, or the menu of all videos), staying on the same tab.
+- Text no longer wraps into narrow columns: card controls and legends move to the next line whole; wide tables scroll sideways.
+- **Human labels**: import frame or BORIS scoring; agreement with the rules (accuracy, Cohen's κ, F1 per behavior, confusion matrix).
+- **Uneven frame timing**: every frame keeps its own timestamp; durations, time bins and speeds use the real frame lengths.
+- **Group statistics** for the side view: Welch or rank-based tests against a reference group or between all pairs (Holm-adjusted), Welch's ANOVA or Kruskal–Wallis, change between two timepoints in the same animals, two-factor ANOVA, effect sizes and the results written out to copy; per-animal and test tables in the study export.
+- An offline interactive report (HTML) and the 3D coordinates in the export.
+
 ### 1.4.2
 
 - **Stability.** Fixed a crash in which the window was laid out again and again ("Update Constraints in Window passes") and freezes while videos were tracked or played: pages no longer pass their minimum size on to the window, progress updates no longer resort the whole library, and players are released as soon as a page closes.
@@ -55,6 +66,10 @@ First Mac version. The analysis code is the same as the iPhone app's.
 - Not on the Mac: recording video, and rendering a skeleton video.
 
 ## RodentLimb for iPhone
+
+### 1.5.0
+
+- **New task: open field, side view**, with the side-view pose model, the 3D skeleton and its behavior labels; *3D & Space* under Review (3D skeleton, floor maps, frame signals); heatmap styles and colour ranges; import of human labels with their agreement; uneven frame timing handled with each frame's own timestamp.
 
 ### 1.4.2
 

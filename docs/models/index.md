@@ -1,6 +1,6 @@
 # Pose models & provenance
 
-RodentLimb finds body keypoints with a pose model that runs on the Mac through Core ML, once per video. Two models ship with RodentLimb for Mac; you choose one per video when you import it, by the lighting of the recording.
+RodentLimb finds body keypoints with a pose model that runs on the Mac through Core ML, once per video. Two models ship with RodentLimb for Mac for the tests filmed from below or the front; you choose one per video when you import it, by the lighting of the recording. A third, SideViewPose8, is used only by the open field filmed from the side (see below).
 
 | | [CylinderPose7](./cylinderpose7.md) | [PalmReaderPose8](./palmreader8.md) |
 |---|---|---|
@@ -21,6 +21,7 @@ The two test results are not comparable with each other: different videos, frame
 Whatever the model, RodentLimb stores the same seven keypoints for every video (`pose.bin`): the four paws, the tail base, the nose and the mouth. All tasks, quality control, review and exports therefore work the same way.
 
 - **CylinderPose7** produces exactly these seven points.
+- **SideViewPose8** (1.5; `SideViewPose8_960.mlpackage`, 20 MB, Ultralytics YOLO26s-pose at 960 × 960) is a third model, used only by the [open-field side view](../assays/open-field-side.md) and offered nowhere else. It finds the nose, both ears, four paws and tail base of a mouse filmed from the side; the ears are stored as extra keypoints.
 - **PalmReaderPose8** produces eight. Its snout is stored as the nose, and its four paws and tail base keep their names. Its body centre and neck are not stored. It has **no mouth point**, so the mouth stays missing; where a task needs the mouth (paw licking, face grooming), it uses the nose instead, as it does whenever the mouth is not tracked.
 
 Which model tracked a video is recorded with the video and written into every export: the `pose_model` column of `qc_videos.csv`, the export manifest and the first sentence of the methods paragraph. Track all videos of one study with the same model.

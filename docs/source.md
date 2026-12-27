@@ -10,9 +10,9 @@ The iPhone and Mac apps share one analysis layer, so a video gives the same keyp
 
 | Part | Folder | What it does |
 |---|---|---|
-| **Shared analysis** | `Mac/Shared/` (the same files are in `RodentLimb/`) | Keypoint cleaning, the seven analyzers, QC, study design, export and the methods text. Foundation only, so it also compiles and is tested on the command line |
-| **iPhone app** | `RodentLimb/`, `RodentLimb.xcodeproj` | Importing on the phone, Core ML tracking, the iPhone and iPad interface |
-| **Mac app** | `Mac/macOS/` | Library, batch engine with checkpoints, Core ML + Vision tracking, the Mac interface |
+| **Shared analysis** | `Shared/` (one copy, used by both projects) | Keypoint cleaning, the eight analyzers, the side-view engine, QC, study design, export and the methods text. Foundation only, so it also compiles and is tested on the command line |
+| **iPhone app** | `iOS/` (`RodentLimb.xcodeproj`, `RodentLimb/`) | Importing on the phone, Core ML tracking, the iPhone and iPad interface |
+| **Mac app** | `macOS/` (`RodentLimb.xcodeproj`, `RodentLimbMac/`) | Library, batch engine with checkpoints, Core ML + Vision tracking, group statistics, the Mac interface |
 | **Pose models** | not in the repository | See [Pose models](./models/); installed into each project with `install_model.py` |
 | **This website** | `docs/` | VitePress manual; the home pages are `docs/public/index.html` and `docs/public/zh/index.html` |
 
@@ -29,30 +29,31 @@ The iPhone and Mac apps share one analysis layer, so a video gives the same keyp
 | Spontaneous pain | [Spontaneous pain](./assays/pain.md) | `PainAnalyzer.swift` |
 | Self-grooming | [Self-grooming](./assays/grooming.md) | `GroomingAnalyzer.swift` |
 | Seizure | [Seizure scoring](./assays/seizure.md) | `SeizureAnalyzer.swift` |
+| Open field (side view) | [Open field (side view)](./assays/open-field-side.md) | `SideViewEngine.swift`, `SideViewAnalyzer.swift`, `SideViewReport.swift`, `SideViewSpatial.swift`; group statistics `SideGroupAnalysis.swift`, `GroupStats.swift` (Mac) |
 | Quality control | [Quality control](./guide/qc.md) | `QualityControl.swift` |
 | Parameters, defaults, presets | [Parameters](./guide/parameters.md) | `AnalysisModels.swift`, `ParameterPresets.swift` |
 | Exports and methods text | [Export](./guide/export.md) | `Exporter.swift`, `StudyExport.swift` |
-| Validation scripts | [Validation](./principles/validation.md) | [`Tools/validation/`](https://github.com/seesaw-earth/RodentLimb/tree/main/Tools/validation) |
+| Validation scripts | [Validation](./principles/validation.md) | [`iOS/tools/validation/`](https://github.com/seesaw-earth/RodentLimb/tree/main/iOS/tools/validation) |
 | English and Chinese text | — | `L("English", "中文")` calls in every view; `L10n.swift` |
 
 ::: info Version in the repository
-The repository holds the 1.4.2 source of both apps. The release notes of each version are in the [changelog](./reference/changelog.md).
+The repository holds the 1.5.0 source of both apps. The release notes of each version are in the [changelog](./reference/changelog.md).
 :::
 
 ## Build from source
 
 You need **Xcode 26 or later**. There are no third-party Swift packages.
 
-- **Mac**: macOS 14 or later. Open `Mac/macOS/RodentLimb.xcodeproj`, choose your signing team and run. The project uses synchronized folders, so new files are picked up automatically.
-- **iPhone**: an iPhone or iPad with iOS 17 or later. Open `RodentLimb.xcodeproj` at the top of the repository.
+- **Mac**: macOS 14 or later. Open `macOS/RodentLimb.xcodeproj`, choose your signing team and run. The project uses synchronized folders, so new files are picked up automatically.
+- **iPhone**: an iPhone or iPad with iOS 17 or later. Open `iOS/RodentLimb.xcodeproj`.
 
 The model weights are not in the repository. Install them into the project before building, for example:
 
 ```bash
 # iPhone and iPad
-python3 Tools/install_model.py --fp16 CylinderPose7_FP16_640.mlpackage.zip --nir PalmReaderPose8_640_W8A16.mlpackage.zip
+python3 iOS/tools/install_model.py --fp16 CylinderPose7_FP16_640.mlpackage.zip --nir PalmReaderPose8_640_W8A16.mlpackage.zip --side side.mlpackage
 # Mac
-python3 Mac/tools/install_model.py --fp16 CylinderPose7_FP16_640.mlpackage.zip --nir PalmReaderPose8_640_W8A16.mlpackage.zip
+python3 macOS/tools/install_model.py --fp16 CylinderPose7_FP16_640.mlpackage.zip --nir PalmReaderPose8_640_W8A16.mlpackage.zip --side side.mlpackage
 ```
 
 Where the weights come from and how they were trained is on the [model pages](./models/).
@@ -60,9 +61,8 @@ Where the weights come from and how they were trained is on the [model pages](./
 ## Tests
 
 ```bash
-sh Tools/core_tests/run_core_tests.sh      # iPhone analysis layer
-sh Mac/tools/run_core_tests.sh             # Mac analysis layer and library
-sh Mac/tools/verify_shared.sh RodentLimb   # the shared files are identical in both apps
+sh iOS/tools/core_tests/run_core_tests.sh  # iPhone data layer
+sh macOS/tools/run_core_tests.sh           # Mac analysis layer, library, side view, group statistics
 ```
 
 ## Build this manual
